@@ -6,7 +6,7 @@
 /*   By: mohchams <mohchams@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/28 15:42:45 by mohchams          #+#    #+#             */
-/*   Updated: 2025/03/15 18:04:33 by mohchams         ###   ########.fr       */
+/*   Updated: 2025/03/17 18:18:05 by mohchams         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,9 +78,6 @@ int	verif_condition_part1(t_found *found, t_game *game)
 	}
 	if (!check_elements_and_size(game, found))
 		return (0);
-	if (found->p_count != 1)
-		return (ft_printf("Error\nIl doit y avoir exactement 1 joueur (P)\n",
-				0));
 	return (1);
 }
 

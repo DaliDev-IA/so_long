@@ -6,12 +6,18 @@
 /*   By: mohchams <mohchams@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/15 16:16:05 by mohchams          #+#    #+#             */
-/*   Updated: 2025/03/15 16:43:39 by mohchams         ###   ########.fr       */
+/*   Updated: 2025/03/18 12:28:45 by mohchams         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../lib_solong.h"
 #include "lib_solong.h"
+
+static	void	clean_game(t_game *game)
+{
+	cleanup_game(game);
+	exit(1);
+}
 
 void	*get_tile_image(t_game *game, char tile)
 {
@@ -29,7 +35,7 @@ void	*get_tile_image(t_game *game, char tile)
 	return (img);
 }
 
-void	load_images(t_game *game)
+void	verif_load_img(t_game *game)
 {
 	int	size;
 
@@ -39,23 +45,21 @@ void	load_images(t_game *game)
 		exit(1);
 	}
 	size = game->tile_size;
-	verif_load_images(game, size);
-	if (!game->img_collectible)
-		ft_printf("Error\nÉchec chargement textures/diamant.xpm (collectible)\n");
-	game->img_exit = mlx_xpm_file_to_image(game->mlx, "textures/exit.xpm",
-			&size, &size);
-	if (!game->img_exit)
-		ft_printf("Error\nÉchec chargement textures/exit.xpm(exit)\n");
-	game->img_player = mlx_xpm_file_to_image(game->mlx, "textures/fantome.xpm",
-			&size, &size);
-	if (!game->img_player)
-		ft_printf("Error\nÉchec chargement textures/fantome.xpm (joueur)\n");
+	ft_printf("Chargement des images avec tile_size = %d\n", size);
+	load_img(game, size);
+	if (!game->img_wall)
+		error("Échec chargement (mur)");
+	else if (!game->img_floor)
+		error("Échec chargement (sol)");
+	else if (!game->img_collectible)
+		error("Échec chargement (collectible)");
+	else if (!game->img_exit)
+		error("Échec chargement (exit)");
+	else if (!game->img_player)
+		error("Échec chargement (joueur)");
 	if (!game->img_wall || !game->img_floor || !game->img_collectible
 		|| !game->img_exit || !game->img_player)
-	{
-		ft_printf("Error\nÉchec du chargement des images\n");
-		exit(1);
-	}
+		clean_game(game);
 }
 
 int	find_player_position(t_game *game)

@@ -6,7 +6,7 @@
 /*   By: mohchams <mohchams@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 17:18:30 by mohchams          #+#    #+#             */
-/*   Updated: 2025/03/15 16:33:09 by mohchams         ###   ########.fr       */
+/*   Updated: 2025/03/17 18:14:36 by mohchams         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,14 @@ void	draw_map(t_game *game)
 		while (game->map[y][x])
 		{
 			img = get_tile_image(game, game->map[y][x]);
-			mlx_put_image_to_window(game->mlx, game->win, img, x
-				* game->tile_size, y * game->tile_size);
+			if (!img)
+			{
+				ft_printf("Image manquante %c'\n", game->map[y][x]);
+				return ;
+			}
+			mlx_put_image_to_window(game->mlx,
+				game->win, img, x * game->tile_size,
+				y * game->tile_size);
 			x++;
 		}
 		y++;

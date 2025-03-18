@@ -6,7 +6,7 @@
 /*   By: mohchams <mohchams@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/14 18:37:10 by mohchams          #+#    #+#             */
-/*   Updated: 2025/03/15 18:04:11 by mohchams         ###   ########.fr       */
+/*   Updated: 2025/03/18 15:04:55 by mohchams         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,20 +38,18 @@ void	flood_fill(char **map, t_found *found, int x, int y)
 	flood_fill(map, found, x, y - 1);
 }
 
-void	verif_load_images(t_game *game, int size)
+void	load_img(t_game *game, int size)
 {
+	game->img_exit = mlx_xpm_file_to_image(game->mlx, "textures/exit.xpm",
+			&size, &size);
+	game->img_player = mlx_xpm_file_to_image(game->mlx, "textures/fantome.xpm",
+			&size, &size);
 	game->img_wall = mlx_xpm_file_to_image(game->mlx, "textures/mur_rouge.xpm",
 			&size, &size);
-	if (!game->img_wall)
-		ft_printf("Error\nÉchec chargement textures/mur_rouge.xpm (mur)\n");
 	game->img_floor = mlx_xpm_file_to_image(game->mlx, "textures/sol.xpm",
 			&size, &size);
-	if (!game->img_floor)
-		ft_printf("Error\nÉchec chargement textures/sol.xpm (sol)\n");
 	game->img_collectible = mlx_xpm_file_to_image(game->mlx,
 			"textures/diamant.xpm", &size, &size);
-	if (!game->img_collectible)
-		ft_printf("Error\nÉchec chargement textures/diamant.xpm (collectible)\n");
 }
 
 int	validate_map(t_game *game, t_found *found)
@@ -66,13 +64,11 @@ int	validate_map(t_game *game, t_found *found)
 		return (0);
 	map_copy = copy_map(game->map);
 	if (!map_copy)
-	{
-		ft_printf("Error\nÉchec de la copie de la carte\n");
 		return (0);
-	}
 	flood_fill(map_copy, found, game->player_x, game->player_y);
 	if (found->c_found != found->c_count || found->e_found != 1)
 	{
+		error("Chemin invalide");
 		free_map_simple(map_copy);
 		return (0);
 	}

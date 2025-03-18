@@ -6,16 +6,16 @@
 /*   By: mohchams <mohchams@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 19:13:49 by mohchams          #+#    #+#             */
-/*   Updated: 2025/03/15 17:41:25 by mohchams         ###   ########.fr       */
+/*   Updated: 2025/03/17 18:50:55 by mohchams         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LIB_SOLONG_H
 # define LIB_SOLONG_H
 
-# include "get_next_line/get_next_line.h"
-# include "ft_printf/ft_printf.h"
-# include "libft/libft.h"
+# include "./get_next_line/get_next_line.h"
+# include "./ft_printf/ft_printf.h"
+# include "./libft/libft.h"
 # include <mlx.h>
 # include <stdio.h>
 # include <unistd.h>
@@ -28,6 +28,8 @@
 # define KEY_D 100
 # define KEY_ESC 65307
 # define ESC_KEY 53
+# define MAX_WINDOW_WIDTH 1920
+# define MAX_WINDOW_HEIGHT 1080
 
 typedef struct s_game
 {
@@ -69,7 +71,7 @@ char	**copy_map(char **map);
 
 // INITIOALISATION ELEMENT (init_img.c)
 
-void	load_images(t_game *game);
+void	load_img(t_game *game, int size);
 void	*get_tile_image(t_game *game, char tile);
 int		find_player_position(t_game *game);
 
@@ -89,8 +91,8 @@ int		verif_condition_part2(t_found *found, t_game *game);
 
 // PARSSING (parssing2.c)
 
+void	verif_load_img(t_game *game);
 void	flood_fill(char **map, t_found *found, int x, int y);
-void	verif_load_images(t_game *game, int size);
 int		validate_map(t_game *game, t_found *found);
 int		check_map_validity(t_game *game);
 int		check_player_count(int p_count);

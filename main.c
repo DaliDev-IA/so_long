@@ -6,9 +6,10 @@
 /*   By: mohchams <mohchams@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/22 19:12:18 by mohchams          #+#    #+#             */
-/*   Updated: 2025/03/15 18:08:21 by mohchams         ###   ########.fr       */
+/*   Updated: 2025/03/18 13:07:25 by mohchams         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #include "lib_solong.h"
 
@@ -25,14 +26,28 @@ static void	init_found(t_found *found)
 
 static int	init_game(t_game *game, t_found *found)
 {
+	int	tile_size;
+	int	window_width;
+	int	window_height;
+
 	game->mlx = mlx_init();
 	if (!game->mlx)
+		return (error("mlx_init a échoué"), 0);
+	tile_size = 32;
+	window_width = found->width * tile_size;
+	window_height = found->height * tile_size;
+	if (window_width > MAX_WINDOW_WIDTH || window_height > MAX_WINDOW_HEIGHT)
+	{
+		error("Map trop grande");
+		mlx_destroy_display(game->mlx);
+		free(game->mlx);
 		return (0);
-	game->tile_size = 32;
-	game->win = mlx_new_window(game->mlx, 32 * found->width, 32 * found->height,
-			"So Long");
+	}
+	game->tile_size = tile_size;
+	game->win = mlx_new_window(game->mlx, window_width,
+			window_height, "So Long");
 	if (!game->win)
-		return (0);
+		return (error("mlx_new_window a échoué"), 0);
 	game->moves = 0;
 	game->collectibles = 0;
 	return (1);
@@ -78,8 +93,8 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	if (!init_game(&game, &found))
-		return (free_map(game.map), error("Chemin invalide : CA\n"), 1);
-	load_images(&game);
+		return (free_map(game.map), 1);
+	verif_load_img(&game);
 	count_elements(&game);
 	draw_map(&game);
 	mlx_hook(game.win, 2, 1L << 0, handle_key, &game);
