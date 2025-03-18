@@ -20,6 +20,7 @@
 # include <stdlib.h>
 # include <stdint.h>
 # include <limits.h>
+# include <stdarg.h>
 
 int		check_base(char *base);
 int		ft_percent_printf(void);

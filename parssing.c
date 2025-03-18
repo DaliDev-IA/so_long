@@ -90,11 +90,6 @@ int	verif_condition_part2(t_found *found, t_game *game)
 		ft_printf("Error\nIl doit y avoir au moins 1 collectible (C)\n");
 		return (0);
 	}
-	if (found->e_count != 1)
-	{
-		ft_printf("Error\nIl doit y avoir exactement 1 sortie (E)\n");
-		return (0);
-	}
 	if (!check_walls(game, found->width, found->height))
 		return (0);
 	return (1);

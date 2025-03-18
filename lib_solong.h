@@ -22,8 +22,8 @@
 # include <fcntl.h>
 # include <stdlib.h>
 
-# define KEY_W 119
-# define KEY_A 97
+# define KEY_Z 122
+# define KEY_Q 113
 # define KEY_S 115
 # define KEY_D 100
 # define KEY_ESC 65307

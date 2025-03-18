@@ -53,28 +53,30 @@ static int	init_game(t_game *game, t_found *found)
 	return (1);
 }
 
-static void	count_elements(t_game *game)
+static void count_elements(t_game *game)
 {
-	int	y;
-	int	x;
+    int y;
+    int x;
 
-	y = 0;
-	while (game->map[y])
-	{
-		x = 0;
-		while (game->map[y][x])
-		{
-			if (game->map[y][x] == 'P')
-			{
-				game->player_x = x;
-				game->player_y = y;
-			}
-			else if (game->map[y][x] == 'C')
-				game->collectibles++;
-			x++;
-		}
-		y++;
-	}
+    y = 0;
+    while (game->map[y])
+    {
+        x = 0;
+        while (game->map[y][x])
+        {
+            if (game->map[y][x] == 'P')
+            {
+                game->player_x = x;
+                game->player_y = y;
+            }
+            else if (game->map[y][x] == 'C')
+                game->collectibles++;
+            else if (game->map[y][x] == 'E')
+                game->map[y][x] = '0';
+            x++;
+        }
+        y++;
+    }
 }
 
 int	main(int argc, char **argv)

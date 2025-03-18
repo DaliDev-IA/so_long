@@ -66,7 +66,7 @@ int	validate_map(t_game *game, t_found *found)
 	if (!map_copy)
 		return (0);
 	flood_fill(map_copy, found, game->player_x, game->player_y);
-	if (found->c_found != found->c_count || found->e_found != 1)
+	if (found->c_found != found->c_count)
 	{
 		error("Chemin invalide");
 		free_map_simple(map_copy);
@@ -79,19 +79,13 @@ int	validate_map(t_game *game, t_found *found)
 int	check_map_validity(t_game *game)
 {
 	if (!game || !game->map || !game->map[0])
-	{
-		ft_printf("Error\nCarte invalide ou vide\n");
-		return (0);
-	}
+		return (error("Carte invalide ou vide"), 0);
 	return (1);
 }
 
 int	check_player_count(int p_count)
 {
 	if (p_count != 1)
-	{
-		ft_printf("Error\nNombre de joueurs (P) invalide\n");
-		return (0);
-	}
+		return (error("Nombre de joueurs invalide"), 0);
 	return (1);
 }
