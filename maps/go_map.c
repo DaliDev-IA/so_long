@@ -6,13 +6,11 @@
 /*   By: mohchams <mohchams@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 17:18:30 by mohchams          #+#    #+#             */
-/*   Updated: 2025/03/17 18:14:36 by mohchams         ###   ########.fr       */
+/*   Updated: 2025/03/19 14:20:05 by mohchams         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../lib_solong.h"
-#include "lib_solong.h"
-
+#include "../fonction_principal/lib_solong.h"
 
 void	draw_map(t_game *game)
 {
