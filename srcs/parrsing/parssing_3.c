@@ -1,0 +1,90 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parssing_3.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mohchams <mohchams@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/03/21 17:12:01 by mohchams          #+#    #+#             */
+/*   Updated: 2025/03/21 17:14:41 by mohchams         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "lib_solong.h"
+
+static int	check_char(t_game *game, t_found *found, int y, int x)
+{
+	if (game->map[y][x] == 'P')
+		found->p_count++;
+	else if (game->map[y][x] == 'C')
+		found->c_count++;
+	else if (game->map[y][x] == 'E')
+		found->e_count++;
+	else if (game->map[y][x] != '0' && game->map[y][x] != '1')
+		return (error("caractere invalide"), 0);
+	return (1);
+}
+
+int	check_elements_and_size(t_game *game, t_found *found)
+{
+	int	y;
+	int	x;
+
+	y = 0;
+	found->width = ft_strlen(game->map[0]);
+	while (game->map[y])
+	{
+		if (ft_strlen(game->map[y]) != (size_t)found->width)
+			return (error("La carte doit être rectangulaire"), 0);
+		x = -1;
+		while (game->map[y][++x])
+			if (!check_char(game, found, y, x))
+				return (0);
+		y++;
+	}
+	found->height = y;
+	return (1);
+}
+
+int	check_walls(t_game *game, int width, int height)
+{
+	int	x;
+	int	y;
+
+	if (!game || !game->map)
+		return (0);
+	x = 0;
+	while (x < width)
+	{
+		if (game->map[0][x] != '1' || game->map[height - 1][x] != '1')
+			return (error("La carte doit être entourée de murs"),
+				0);
+		x++;
+	}
+	y = -1;
+	while (++y < height)
+		if (game->map[y][0] != '1' || game->map[y][width - 1] != '1')
+			return (error("La carte doit être entourée de murs"),
+				0);
+	return (1);
+}
+
+int	verif_condition_part1(t_found *found, t_game *game)
+{
+	if (!game || !found || !game->map || !game->map[0])
+		return (error("Carte vide"), 0);
+	if (!check_elements_and_size(game, found))
+		return (0);
+	return (1);
+}
+
+int	verif_condition_part2(t_found *found, t_game *game)
+{
+	if (!game || !found)
+		return (0);
+	if (found->c_count < 1)
+		return (error("Il doit y avoir au moins 1 collectible"), 0);
+	if (!check_walls(game, found->width, found->height))
+		return (0);
+	return (1);
+}
