@@ -6,7 +6,7 @@
 /*   By: mohchams <mohchams@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/22 12:29:50 by mohchams          #+#    #+#             */
-/*   Updated: 2025/03/24 09:42:00 by mohchams         ###   ########.fr       */
+/*   Updated: 2025/03/24 10:10:38 by mohchams         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,8 @@ void	game_mouv(t_game *game, int new_y, int new_x)
 			cleanup_game(game);
 			exit(0);
 		}
+		if (game->map[game->player_y][game->player_x] != 'E')
+			game->map[game->player_y][game->player_x] = '0';
 		game->map[game->player_y][game->player_x] = '0';
 		game->player_x = new_x;
 		game->player_y = new_y;
