@@ -1,2 +1,0 @@
-fichier .ber uniquement .ber.ber
-la sortie qui s'affiche au bon endroit et non bloque
